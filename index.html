@@ -609,10 +609,165 @@ h3{margin:0 0 10px;font-size:15px}
 }
 
 #otpForm{display:none!important}
+
+/* VELORA PREMIUM SPLASH SCREEN */
+#veloraSplash{
+  position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:
+    radial-gradient(ellipse at 50% 43%,rgba(86,32,190,.34),transparent 43%),
+    radial-gradient(ellipse at 0% 100%,rgba(232,0,174,.30),transparent 42%),
+    radial-gradient(ellipse at 100% 100%,rgba(0,142,255,.28),transparent 42%),
+    linear-gradient(160deg,#050416 0%,#090725 52%,#030313 100%);
+  opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease;
+}
+#veloraSplash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+#veloraSplash .splash-glow{position:absolute;width:75vw;height:75vw;max-width:520px;max-height:520px;
+  border-radius:50%;border:1px solid rgba(130,76,255,.24);box-shadow:0 0 65px rgba(105,50,255,.14),inset 0 0 55px rgba(0,175,255,.10);
+  animation:splashOrbit 9s linear infinite}
+#veloraSplash .splash-glow:before,#veloraSplash .splash-glow:after{content:"";position:absolute;inset:12%;
+  border:1px solid rgba(255,38,193,.20);border-radius:50%;transform:rotate(55deg) scaleX(1.35)}
+#veloraSplash .splash-glow:after{transform:rotate(-55deg) scaleX(1.35);border-color:rgba(0,194,255,.22)}
+#veloraSplash .splash-content{position:relative;z-index:2;width:min(100%,520px);padding:30px 22px;
+  display:flex;flex-direction:column;align-items:center;text-align:center}
+#veloraSplash .splash-logo-wrap{position:relative;width:190px;height:190px;display:grid;place-items:center;margin-bottom:18px}
+#veloraSplash .splash-logo-halo{position:absolute;inset:5px;border-radius:50%;
+  background:conic-gradient(from 20deg,transparent,#ff28c8,#6b35ff,#00d5ff,transparent);
+  filter:blur(15px);opacity:.72;animation:splashSpin 7s linear infinite}
+#veloraSplash .splash-logo-ring{position:absolute;inset:9px;border:2px solid rgba(142,102,255,.55);
+  border-radius:50%;box-shadow:0 0 28px rgba(91,91,255,.35),inset 0 0 25px rgba(0,200,255,.13)}
+#veloraSplash .splash-v{position:relative;width:142px;height:142px;filter:drop-shadow(0 0 12px rgba(255,25,190,.65)) drop-shadow(0 0 20px rgba(0,150,255,.42));
+  animation:splashBob 3s ease-in-out infinite}
+#veloraSplash .splash-crown{position:absolute;top:0;left:36px;width:66px;height:43px;z-index:3;
+  color:#ffd66b;filter:drop-shadow(0 0 9px rgba(255,190,45,.9));animation:crownFloat 2.6s ease-in-out infinite}
+#veloraSplash .splash-orbit{position:absolute;width:210px;height:65px;border:4px solid transparent;
+  border-top-color:#ff2acb;border-bottom-color:#16bfff;border-radius:50%;transform:rotate(-23deg);
+  filter:drop-shadow(0 0 8px #a22cff);animation:splashOrbitPulse 3s ease-in-out infinite}
+#veloraSplash .splash-wordmark{font-size:clamp(42px,12vw,62px);font-weight:950;letter-spacing:.07em;line-height:1;
+  color:#fff;text-shadow:0 2px 0 #9ca3c9,0 0 18px rgba(160,140,255,.55);margin-top:2px}
+#veloraSplash .splash-wordmark span{color:#d8caff}
+#veloraSplash .splash-tagline{margin-top:15px;font-size:18px;font-weight:650;color:#f4edff;letter-spacing:.01em}
+#veloraSplash .splash-tagline b{color:#ff42c8}
+#veloraSplash .splash-underline{width:180px;height:4px;border-radius:100%;margin-top:15px;
+  background:linear-gradient(90deg,#ff22c7,#7b35ff,#00d5ff);filter:blur(.2px);box-shadow:0 0 15px #8b35ff;
+  animation:underlineGlow 2s ease-in-out infinite alternate}
+#veloraSplash .splash-features{display:grid;grid-template-columns:repeat(4,1fr);width:100%;margin-top:46px;gap:0}
+#veloraSplash .splash-feature{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 7px;
+  color:#f6f1ff;font-size:12px;font-weight:650;line-height:1.35;min-width:0}
+#veloraSplash .splash-feature+.splash-feature{border-left:1px solid rgba(200,180,255,.22)}
+#veloraSplash .splash-feature svg{width:34px;height:34px;stroke:#d8c7ff;fill:none;stroke-width:1.8;
+  filter:drop-shadow(0 0 7px rgba(177,106,255,.9));animation:featureFloat 2.2s ease-in-out infinite}
+#veloraSplash .splash-feature:nth-child(2) svg{animation-delay:.22s}
+#veloraSplash .splash-feature:nth-child(3) svg{animation-delay:.44s}
+#veloraSplash .splash-feature:nth-child(4) svg{animation-delay:.66s}
+#veloraSplash .splash-wave{position:absolute;left:-15%;right:-15%;bottom:15%;height:90px;
+  border-top:3px solid rgba(255,37,205,.8);border-radius:50%;transform:rotate(-7deg);
+  box-shadow:0 -8px 22px rgba(224,20,190,.24);animation:waveDrift 4s ease-in-out infinite alternate}
+#veloraSplash .splash-wave:after{content:"";position:absolute;left:8%;right:8%;top:12px;height:90px;border-top:3px solid rgba(0,188,255,.85);
+  border-radius:50%;transform:rotate(5deg);box-shadow:0 -8px 22px rgba(0,145,255,.22)}
+#veloraSplash .splash-loading{position:absolute;bottom:calc(36px + env(safe-area-inset-bottom,0px));display:flex;
+  flex-direction:column;align-items:center;gap:12px;color:#f2edff;font-size:14px;font-weight:600;letter-spacing:.03em}
+#veloraSplash .splash-spinner{width:34px;height:34px;border:3px dotted rgba(206,170,255,.9);border-top-color:#fff;
+  border-radius:50%;animation:splashSpin .9s linear infinite}
+#veloraSplash .splash-orb{position:absolute;width:8px;height:8px;border-radius:50%;background:#b36aff;
+  box-shadow:0 0 16px #a35bff;animation:orbDrift 5s ease-in-out infinite}
+#veloraSplash .orb-a{top:18%;left:13%}.orb-b{top:27%;right:12%;background:#00d5ff;animation-delay:1s}
+#veloraSplash .orb-c{bottom:31%;left:9%;background:#ff36c9;animation-delay:2s}
+#veloraSplash .orb-d{bottom:38%;right:10%;background:#00cfff;animation-delay:3s}
+@keyframes splashSpin{to{transform:rotate(360deg)}}
+@keyframes splashOrbit{to{transform:rotate(360deg)}}
+@keyframes splashBob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.025)}}
+@keyframes crownFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+@keyframes splashOrbitPulse{0%,100%{transform:rotate(-23deg) scale(1);opacity:.85}50%{transform:rotate(-18deg) scale(1.05);opacity:1}}
+@keyframes featureFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-4deg)}}
+@keyframes underlineGlow{from{opacity:.65;transform:scaleX(.82)}to{opacity:1;transform:scaleX(1.08)}}
+@keyframes waveDrift{from{transform:translateX(-3%) rotate(-7deg)}to{transform:translateX(3%) rotate(-3deg)}}
+@keyframes orbDrift{0%,100%{transform:translate(0,0) scale(.8);opacity:.6}50%{transform:translate(12px,-18px) scale(1.4);opacity:1}}
+@media(max-height:700px){
+ #veloraSplash .splash-logo-wrap{width:140px;height:140px;margin-bottom:10px}
+ #veloraSplash .splash-v{width:108px;height:108px}
+ #veloraSplash .splash-crown{left:26px;width:54px;height:35px}
+ #veloraSplash .splash-orbit{width:160px;height:50px}
+ #veloraSplash .splash-features{margin-top:28px}
+ #veloraSplash .splash-loading{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){
+ #veloraSplash *,#veloraSplash *:before,#veloraSplash *:after{animation:none!important;transition:none!important}
+}
+
+
+/* PROFILE FULLSCREEN VIDEO VIEWER */
+#profileVideoViewer{position:absolute;inset:0;z-index:9500;background:#000;overflow:hidden;color:#fff}
+#profileVideoViewer .pv-stage{position:absolute;inset:0;background:#000}
+#profileVideoViewer .pv-stage .slide{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+#profileVideoViewer .pv-top{position:absolute;z-index:20;top:0;left:0;right:0;padding:calc(10px + var(--safe-t)) 14px 14px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent)}
+#profileVideoViewer .pv-top button{display:flex;align-items:center;gap:8px;color:#fff;font-size:16px;font-weight:700;text-shadow:0 1px 5px #000;padding:8px}
+#profileVideoViewer .pv-top svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#profileVideoViewer .pv-bottom{position:absolute;z-index:21;left:0;right:0;bottom:0;padding:18px 18px calc(18px + var(--safe-b));display:flex;align-items:center;justify-content:space-between;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);pointer-events:none}
+#profileVideoViewer .pv-views{display:flex;align-items:center;gap:9px;color:#ddd;font-size:15px;font-weight:600}
+#profileVideoViewer .pv-views svg{width:23px;height:23px;stroke:#ddd;fill:none;stroke-width:2}
+#profileVideoViewer .pv-insights{pointer-events:auto;border-radius:999px;background:rgba(255,255,255,.18);padding:11px 16px;font-size:14px;font-weight:700}
+#profileVideoViewer .pv-insights svg{width:18px;height:18px;vertical-align:middle;margin-right:7px;stroke:#fff;fill:none;stroke-width:2}
+
 </style>
 </head>
 <body>
 <div id="app">
+
+  <!-- VELORA ANIMATED BRAND SPLASH: shown while restoring the login session -->
+  <div id="veloraSplash" role="status" aria-label="Loading Velora">
+    <div class="splash-glow"></div>
+    <span class="splash-orb orb-a"></span><span class="splash-orb orb-b"></span>
+    <span class="splash-orb orb-c"></span><span class="splash-orb orb-d"></span>
+    <div class="splash-content">
+      <div class="splash-logo-wrap" aria-hidden="true">
+        <div class="splash-logo-halo"></div><div class="splash-logo-ring"></div>
+        <svg class="splash-crown" viewBox="0 0 100 64">
+          <path d="M8 18L27 34L43 7L58 34L79 12L91 45L13 52Z" fill="#ffc94d" stroke="#fff0a3" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M14 52L88 45L84 57L18 62Z" fill="#d88918" stroke="#ffe69a" stroke-width="2"/>
+          <circle cx="27" cy="34" r="4" fill="#fff4b0"/><circle cx="43" cy="8" r="4" fill="#fff4b0"/><circle cx="79" cy="13" r="4" fill="#fff4b0"/>
+          <path d="M48 30L54 23L61 30L54 39Z" fill="#9e52ff" stroke="#fff" stroke-width="2"/>
+        </svg>
+        <svg class="splash-v" viewBox="0 0 160 160">
+          <defs>
+            <linearGradient id="veloraVGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff3bbd"/><stop offset=".48" stop-color="#9b24f5"/><stop offset="1" stop-color="#00cfff"/>
+            </linearGradient>
+            <linearGradient id="veloraPlayGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffb1e7"/><stop offset="1" stop-color="#ff2da9"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 25L54 25L82 104L116 25L151 25L103 137Q82 158 61 137Z" fill="url(#veloraVGrad)" stroke="#ff8be0" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M18 25L54 25L82 104L116 25L151 25" fill="none" stroke="rgba(255,255,255,.72)" stroke-width="2"/>
+          <path d="M68 58Q64 54 64 63V94Q64 102 72 97L105 80Q112 76 105 71Z" fill="url(#veloraPlayGrad)" stroke="#fff" stroke-width="2"/>
+        </svg>
+        <div class="splash-orbit"></div>
+      </div>
+      <div class="splash-wordmark">VEL<span>O</span>RA</div>
+      <div class="splash-tagline">Short Video, <b>Elevated.</b></div>
+      <div class="splash-underline"></div>
+      <div class="splash-features">
+        <div class="splash-feature">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5h16v14H4zM4 9h16M8 3v5M12 3v5M10 13l5 3-5 3z"/></svg>
+          <span>Watch<br>Videos</span>
+        </div>
+        <div class="splash-feature">
+          <svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11S3.2 13.9 3.2 8.8A4.7 4.7 0 0 1 12 6.2a4.7 4.7 0 0 1 8.8 2.6Z"/></svg>
+          <span>Likes &<br>Follows</span>
+        </div>
+        <div class="splash-feature">
+          <svg viewBox="0 0 24 24"><path d="M4 5.5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 3v-3.2a2 2 0 0 1-3-1.8v-9a2 2 0 0 1 2-2Z"/><path d="M7 11h.01M12 11h.01M17 11h.01" stroke-width="3" stroke-linecap="round"/></svg>
+          <span>Comments<br>& Shares</span>
+        </div>
+        <div class="splash-feature">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-2.2a7.8 7.8 0 0 1 15.6 0V21Z"/></svg>
+          <span>Your<br>Profile</span>
+        </div>
+      </div>
+    </div>
+    <div class="splash-wave"></div>
+    <div class="splash-loading"><div class="splash-spinner"></div><span>Loading Velora...</span></div>
+  </div>
+
   <!-- AUTH SCREEN -->
   <div id="auth">
     <div class="box">
@@ -769,7 +924,8 @@ h3{margin:0 0 10px;font-size:15px}
     </div>
   </div>
 
-  <input type="file" id="galleryPicker" accept="video/*,image/*" hidden />
+  <!-- Video-only gallery picker: no capture attribute, so the browser requests existing media rather than forcing the camera. -->
+  <input type="file" id="galleryPicker" accept="video/*" hidden aria-label="Choose a video from your photo library" />
   <input type="file" id="nativeCamPicker" accept="video/*" capture="environment" hidden />
 
   <div id="screenUpload" class="screen">
@@ -1082,7 +1238,7 @@ const state = {
   visibleObserver: null, scrollRaf: null,
   profileTab: "videos", profileUid: null,
   pendingSound: null, realtimeChannel: null,
-  viewedVideoIds: new Set(), viewInFlight: new Set(), recordedThisSession: new Set(),
+  viewedVideoIds: new Set(), watchHistoryIds: new Set(), watchHistoryInFlight: new Set(), watchHistoryReady: false, viewInFlight: new Set(), recordedThisSession: new Set(),
   sharedVideoIds: new Set(), shareInFlight: new Set(),
   viewCountCache: new Map(), _viewFlushTimer: null,
   followListUid: null, followListMode: "followers",
@@ -1137,13 +1293,79 @@ function currentViewerId(){ return (state.user && state.user.id) || null; }
 
 async function hydrateViewedVideoIds(){
   const uid = currentViewerId();
-  state.viewedVideoIds.clear(); state.recordedThisSession.clear();
-  if (!uid) return;
+  state.viewedVideoIds.clear();
+  state.watchHistoryIds.clear();
+  state.recordedThisSession.clear();
+  state.watchHistoryReady = false;
+  if (!uid) { state.watchHistoryReady = true; return; }
+
+  // New persistent history table. Read in pages so accounts with large
+  // histories are not limited by Supabase's default response row cap.
   try {
-    const { data, error } = await sb.from("video_views").select("video_id").eq("user_id", uid);
-    if (error) return;
-    for (const row of (data || [])) state.viewedVideoIds.add(row.video_id);
-  } catch (_) {}
+    let from = 0;
+    const pageSize = 1000;
+    while (true) {
+      const { data, error } = await sb.from("video_watch_history")
+        .select("video_id")
+        .eq("user_id", uid)
+        .range(from, from + pageSize - 1);
+      if (error) throw error;
+      for (const row of (data || [])) {
+        if (row.video_id) state.watchHistoryIds.add(row.video_id);
+      }
+      if (!data || data.length < pageSize) break;
+      from += pageSize;
+    }
+  } catch (e) {
+    console.warn("Could not load video_watch_history. Run the supplied SQL setup:", e?.message || e);
+  }
+
+  // Backward compatibility: videos already recorded by the existing
+  // video_views system are also treated as watched.
+  try {
+    let from = 0;
+    const pageSize = 1000;
+    while (true) {
+      const { data, error } = await sb.from("video_views")
+        .select("video_id")
+        .eq("user_id", uid)
+        .range(from, from + pageSize - 1);
+      if (error) throw error;
+      for (const row of (data || [])) {
+        if (row.video_id) {
+          state.viewedVideoIds.add(row.video_id);
+          state.watchHistoryIds.add(row.video_id);
+        }
+      }
+      if (!data || data.length < pageSize) break;
+      from += pageSize;
+    }
+  } catch (e) {
+    console.warn("Could not load legacy video_views:", e?.message || e);
+  }
+  state.watchHistoryReady = true;
+}
+
+async function recordWatchHistory(videoId){
+  const uid = currentViewerId();
+  if (!uid || !videoId || state.watchHistoryIds.has(videoId) || state.watchHistoryInFlight.has(videoId)) return;
+  // Add immediately to the in-memory exclusion set; persist asynchronously.
+  state.watchHistoryIds.add(videoId);
+  state.watchHistoryInFlight.add(videoId);
+  try {
+    const { error } = await sb.from("video_watch_history").upsert({
+      user_id: uid,
+      video_id: videoId,
+      watched_at: new Date().toISOString()
+    }, { onConflict: "user_id,video_id" });
+    if (error) throw error;
+  } catch (e) {
+    console.warn("Watch history save failed. Check video_watch_history SQL/RLS:", e?.message || e);
+    // Keep it excluded for this session; the existing view table remains
+    // the fallback persistence mechanism if its view RPC succeeds.
+  } finally {
+    state.watchHistoryInFlight.delete(videoId);
+  }
 }
 async function hydrateSharedVideoIds(){
   const uid = currentViewerId();
@@ -1952,9 +2174,9 @@ async function startCameraStream(facing){
 }
 
 $("#camCloseBtn").onclick = () => { stopCameraStream(); go("home"); };
-$("#camPermGallery").onclick = () => $("#galleryPicker").click();
+$("#camPermGallery").onclick = () => { const picker = $("#galleryPicker"); picker.value = ""; picker.click(); };
 $("#camPermRetry").onclick = () => startCameraStream(state.camFacing);
-$("#camGalleryBtn").onclick = () => $("#galleryPicker").click();
+$("#camGalleryBtn").onclick = () => { const picker = $("#galleryPicker"); picker.value = ""; picker.click(); };
 $("#camNativeBtn").onclick = () => $("#nativeCamPicker").click();
 $("#camFlipBtn").onclick = async () => { state.camFacing = state.camFacing === "user" ? "environment" : "user"; await startCameraStream(state.camFacing); };
 $("#camFlashBtn").onclick = async () => {
@@ -2182,37 +2404,101 @@ async function loadFeed(reset=false){
     feedEl.scrollTop = 0;
   }
   if (state.feedDone) return;
-  state.feedLoading = true;
-  const limit = 6;
-  let q = sb.from("videos")
-    .select("*, profiles!videos_user_id_fkey(id,username,display_name,avatar_url,verified)")
-    .eq("visibility","public").eq("status","published")
-    .order("created_at",{ascending:false}).limit(limit);
-  if (state.feedCursor) q = q.lt("created_at", state.feedCursor);
-  if (state.feedMode === "following") {
-    const ids = [...state.followingIds];
-    if (!ids.length) { state.feedDone = true; state.feedLoading = false; $("#feedEmpty").classList.remove("hidden"); return; }
-    q = q.in("user_id", ids);
+  if (!state.watchHistoryReady) {
+    // Never render a feed until the signed-in user's persistent history
+    // has been loaded; this prevents a previously watched clip flashing.
+    return;
   }
-  const { data, error } = await q;
-  state.feedLoading = false;
-  if (error) { toast("Feed error: " + error.message, "err"); return; }
-  if (!data || !data.length) { state.feedDone = true; if (!state.feedItems.length) $("#feedEmpty").classList.remove("hidden"); return; }
-  $("#feedEmpty").classList.add("hidden");
-  state.feedCursor = data[data.length - 1].created_at;
+
+  state.feedLoading = true;
   const list = $("#feedList");
   const newIds = [];
-  for (const v of data) {
-    if (state.blockedIds.has(v.user_id)) continue;
-    if (state.feedIds.includes(v.id)) continue;
-    state.feedIds.push(v.id); state.feedItems.push(v);
-    bumpViewCountCache(v.id, v.view_count);
-    list.appendChild(buildSlide(v, state.feedItems.length - 1));
-    newIds.push(v.id);
+  const batchSize = 24;
+  const targetNewItems = 6;
+
+  try {
+    // Keep scanning database pages until we have enough unseen clips or
+    // there are no more eligible videos. This avoids showing blank pages
+    // when the newest page consists entirely of already-watched videos.
+    while (newIds.length < targetNewItems && !state.feedDone) {
+      let q = sb.from("videos")
+        .select("*, profiles!videos_user_id_fkey(id,username,display_name,avatar_url,verified)")
+        .eq("visibility","public").eq("status","published")
+        .order("created_at",{ascending:false}).order("id",{ascending:false}).limit(batchSize);
+
+      if (state.feedCursor) {
+        // Stable two-column cursor prevents skipping videos that share a timestamp.
+        q = q.or(
+          `created_at.lt.${state.feedCursor.created_at},and(created_at.eq.${state.feedCursor.created_at},id.lt.${state.feedCursor.id})`
+        );
+      }
+
+      if (state.feedMode === "following") {
+        const ids = [...state.followingIds];
+        if (!ids.length) {
+          state.feedDone = true;
+          break;
+        }
+        q = q.in("user_id", ids);
+      }
+
+      const { data, error } = await q;
+      if (error) throw error;
+      if (!data || !data.length) {
+        state.feedDone = true;
+        break;
+      }
+
+      state.feedCursor = { created_at: data[data.length - 1].created_at, id: data[data.length - 1].id };
+
+      for (const v of data) {
+        if (!v || !v.id) continue;
+        if (state.blockedIds.has(v.user_id)) continue;
+        if (state.feedIds.includes(v.id)) continue;
+        if (state.watchHistoryIds.has(v.id) || state.viewedVideoIds.has(v.id)) continue;
+
+        state.feedIds.push(v.id);
+        state.feedItems.push(v);
+        bumpViewCountCache(v.id, v.view_count);
+        list.appendChild(buildSlide(v, state.feedItems.length - 1));
+        newIds.push(v.id);
+      }
+
+      // A short page means there cannot be another older page.
+      if (data.length < batchSize) state.feedDone = true;
+    }
+  } catch (error) {
+    toast("Feed error: " + (error.message || "Could not load videos"), "err");
+  } finally {
+    state.feedLoading = false;
   }
-  refreshViewCountsForVideos(newIds);
-  setupVisibilityObserver();
-  if (reset) { feedEl.scrollTop = 0; state.feedIndex = 0; activateSlide(0); }
+
+  if (newIds.length) {
+    $("#feedEmpty").classList.add("hidden");
+    refreshViewCountsForVideos(newIds);
+    setupVisibilityObserver();
+    if (reset) {
+      feedEl.scrollTop = 0;
+      state.feedIndex = 0;
+      activateSlide(0);
+    }
+  } else if (!state.feedItems.length) {
+    $("#feedEmpty").classList.remove("hidden");
+    const empty = $("#feedEmpty");
+    if (empty) {
+      empty.innerHTML = `<div><div style="font-size:34px">✨</div><div style="font-weight:700;margin-top:8px">You're all caught up!</div><div style="font-size:13px;margin-top:6px">New videos will appear here soon.</div></div>`;
+    }
+  } else if (state.feedDone) {
+    $("#feedEmpty").classList.add("hidden");
+    if (!$("#feedList .feed-end-slide")) {
+      const endSlide = document.createElement("div");
+      endSlide.className = "slide feed-end-slide";
+      endSlide.dataset.idx = String(state.feedItems.length);
+      endSlide.innerHTML = `<div style="position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:28px;background:radial-gradient(ellipse at center,#17133b 0%,#05050d 72%);color:#fff"><div style="font-size:42px">✨</div><div style="font-size:19px;font-weight:800;margin-top:12px">You're all caught up!</div><div style="font-size:13px;color:#aaa6c8;margin-top:8px;line-height:1.5">You've watched all available videos.<br>New videos will appear here soon.</div></div>`;
+      list.appendChild(endSlide);
+    }
+    setupVisibilityObserver();
+  }
 }
 
 VELORA.openVideoInFeed = async (videoId) => {
@@ -2280,7 +2566,7 @@ function activateSlide(idx){
   if (p && p.catch) p.catch(() => { video.muted = true; const ps = active.querySelector(".play-state"); if (ps) ps.classList.add("show"); });
 
   const vid = active.dataset.video;
-  if (vid) { recordUserView(vid, active); refreshVideoViewCount(vid); }
+  if (vid) { recordWatchHistory(vid); recordUserView(vid, active); refreshVideoViewCount(vid); }
 
   const next = slides[idx + 1];
   if (next) {
@@ -2878,7 +3164,7 @@ async function searchExplore(q){
     `<div class="cell" data-open-video="${esc(v.id)}"><img src="${esc(v.poster_url || "")}"><div class="views"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>${fmt(parseCountValue(v.view_count)||0)}</div></div>`
   ).join("") + `</div>`;
   root.innerHTML = html;
-  root.querySelectorAll("[data-open-video]").forEach(c => { c.onclick = () => VELORA.openVideoInFeed(c.dataset.openVideo); });
+  root.querySelectorAll("[data-open-video]").forEach(c => { c.onclick = () => openProfileVideoViewer(c.dataset.openVideo, uid); });
   refreshViewCountsForVideos(vids.map(v=>v.id));
 }
 
@@ -3477,6 +3763,64 @@ async function renderProfile(uid){
   loadProfileGrid(targetUid, state.profileTab);
 }
 
+
+let profileVideoViewerEl = null;
+async function openProfileVideoViewer(videoId, ownerUid){
+  try{
+    const {data:v,error} = await sb.from("videos")
+      .select("*, profiles!videos_user_id_fkey(id,username,display_name,avatar_url,verified)")
+      .eq("id",videoId).single();
+    if(error || !v){ toast("Could not open video","err"); return; }
+    if(profileVideoViewerEl) profileVideoViewerEl.remove();
+
+    const viewer=document.createElement("section");
+    viewer.id="profileVideoViewer";
+    viewer.innerHTML=`
+      <div class="pv-stage" id="pvStage"></div>
+      <div class="pv-top">
+        <button type="button" id="pvBack" aria-label="Back to Profile">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>Profile</span>
+        </button>
+        <button type="button" id="pvSearch" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+      </div>
+      <div class="pv-bottom">
+        <div class="pv-views"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="pvViewCount">${fmt(parseCountValue(v.view_count)||0)} views</span></div>
+        ${String(v.user_id)===String(state.user?.id) ? `<button class="pv-insights" id="pvInsights"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-7"/></svg>More insights</button>` : ""}
+      </div>`;
+    $("#app").appendChild(viewer);
+    profileVideoViewerEl=viewer;
+
+    const slide=buildSlide(v,-1);
+    viewer.querySelector("#pvStage").appendChild(slide);
+    const video=slide.querySelector("video");
+    video.muted=!(state.soundOn && state.userInteracted);
+    video.setAttribute("playsinline","");
+    video.setAttribute("webkit-playsinline","");
+    video.playsInline=true;
+    const playPromise=video.play();
+    if(playPromise?.catch) playPromise.catch(()=>{video.muted=true;});
+
+    viewer.querySelector("#pvBack").onclick=()=>{
+      try{video.pause();}catch(_){}
+      viewer.remove(); profileVideoViewerEl=null;
+      if(ownerUid) renderProfile(ownerUid);
+    };
+    viewer.querySelector("#pvSearch").onclick=()=>{
+      try{video.pause();}catch(_){}
+      viewer.remove(); profileVideoViewerEl=null;
+      go("explore");
+    };
+    const insights=viewer.querySelector("#pvInsights");
+    if(insights) insights.onclick=()=>{ toast("Video insights are shown in Creator Studio."); go("studio"); };
+    refreshVideoViewCount(v.id).then(()=>{
+      const cached=state.viewCountCache?.[v.id];
+      if(cached!=null){const el=viewer.querySelector("#pvViewCount");if(el)el.textContent=fmt(cached)+" views";}
+    }).catch(()=>{});
+  }catch(e){console.error(e);toast("Could not open video","err");}
+}
+
 async function loadProfileGrid(uid, tab) {
   const wrap = $("#profileGridWrap"); if (!wrap) return;
   wrap.innerHTML = `<div class="skeleton" style="height:160px"></div>`;
@@ -4066,6 +4410,15 @@ async function renderStudio(){
 async function renderMessages(){ $("#messagesRoot").innerHTML = `<div class="empty">Messages coming soon.</div>`; }
 async function renderAdmin(){ $("#adminRoot").innerHTML = `<div class="empty">Admin tools require elevated permissions.</div>`; }
 
+
+function hideVeloraSplash(){
+  const splash = document.getElementById("veloraSplash");
+  if (!splash || splash.dataset.dismissed === "1") return;
+  splash.dataset.dismissed = "1";
+  splash.classList.add("is-leaving");
+  window.setTimeout(() => { try { splash.remove(); } catch(_) {} }, 650);
+}
+
 /* ============================================================
    INIT — Restore any valid session directly; no OTP is sent
    ============================================================ */
@@ -4091,6 +4444,7 @@ async function renderAdmin(){ $("#adminRoot").innerHTML = `<div class="empty">Ad
     showAuth();
   } finally {
     state.isBooting = false;
+    hideVeloraSplash();
   }
 })();
 </script>
