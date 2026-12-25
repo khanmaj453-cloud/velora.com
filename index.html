@@ -211,19 +211,20 @@ h3{margin:0 0 10px;font-size:15px}
 
 /* FIXED BOTTOM NAV */
 #nav{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:520px;bottom:0;
-  height:calc(var(--nav-h) + var(--safe-b));padding-bottom:var(--safe-b);
+  height:calc(var(--nav-h) + var(--safe-b));padding:0 4px var(--safe-b);
   display:flex;align-items:center;justify-content:space-around;
-  background:rgba(5,5,5,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-top:1px solid rgba(255,255,255,.14);z-index:60}
-.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;
-  color:#eee;padding:6px 10px;border-radius:14px;transition:color .2s,transform .2s;position:relative}
-.nav-item svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8}
+  background:rgba(5,5,5,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-top:1px solid rgba(255,255,255,.12);z-index:60}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-width:0;font-size:10px;line-height:1.1;color:#eee;padding:3px 7px;
+  border-radius:12px;transition:color .2s,transform .2s;position:relative}
+.nav-item svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
 .nav-item.active{color:#fff}
-.nav-item.active::after{content:"";position:absolute;bottom:-2px;width:18px;height:3px;border-radius:3px;
+.nav-item.active::after{content:"";position:absolute;bottom:-3px;width:16px;height:2px;border-radius:3px;
   background:linear-gradient(90deg,#25f4ee,#fe2c55)}
-.nav-plus{width:54px;height:42px;border-radius:13px;background:linear-gradient(90deg,#25f4ee 0 8%,#fe2c55 92%);
-  padding:0 5px;display:grid;place-items:center;box-shadow:0 6px 20px rgba(254,44,85,.4)}
-.nav-plus svg{background:#fff;color:#000;stroke:#000;border-radius:8px;width:42px;height:34px;padding:7px}
+.nav-plus{width:43px;height:34px;border-radius:11px;background:linear-gradient(90deg,#25f4ee 0 8%,#fe2c55 92%);
+  padding:0 4px;display:grid;place-items:center;box-shadow:0 4px 13px rgba(254,44,85,.28)}
+.nav-plus svg{background:#fff;color:#000;stroke:#000;border-radius:7px;width:35px;height:26px;padding:5px}
 .nav-item[data-nav="upload"]{gap:0}
 
 /* cards / lists */
@@ -708,6 +709,26 @@ h3{margin:0 0 10px;font-size:15px}
 #profileVideoViewer .pv-insights{pointer-events:auto;border-radius:999px;background:rgba(255,255,255,.18);padding:11px 16px;font-size:14px;font-weight:700}
 #profileVideoViewer .pv-insights svg{width:18px;height:18px;vertical-align:middle;margin-right:7px;stroke:#fff;fill:none;stroke-width:2}
 
+
+
+/* VELORA MOBILE VIEWPORT + SLIM BOTTOM BAR */
+@supports (height: 100dvh) {
+  #app, #feed, .slide { height:100dvh; }
+  .slide { min-height:100dvh; max-height:100dvh; }
+}
+@media (max-height: 700px) {
+  :root { --nav-h:54px; }
+  .nav-item svg { width:19px; height:19px; }
+  .nav-plus { width:40px; height:32px; }
+}
+
+
+/* Navigation alignment: move the five bottom navigation controls closer
+   to the iPhone home indicator while keeping them safely above it. */
+#nav .nav-item{translate:0 8px}
+@media (max-height:700px){
+  #nav .nav-item{translate:0 5px}
+}
 </style>
 </head>
 <body>
@@ -2425,6 +2446,11 @@ async function loadFeed(reset=false){
         .select("*, profiles!videos_user_id_fkey(id,username,display_name,avatar_url,verified)")
         .eq("visibility","public").eq("status","published")
         .order("created_at",{ascending:false}).order("id",{ascending:false}).limit(batchSize);
+
+      // Strictly exclude the signed-in creator's own uploads from every
+      // public discovery feed. They remain available from the creator profile.
+      const viewerUid = currentViewerId();
+      if (viewerUid) q = q.neq("user_id", viewerUid);
 
       if (state.feedCursor) {
         // Stable two-column cursor prevents skipping videos that share a timestamp.
